@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "meta": {
-    "dataUpdatedAt": "2026-11-26",
+    "dataUpdatedAt": "2026-12-05",
     "providers": {
       "hello": {
         "mode": "official_daily_scrape",
@@ -843,57 +843,57 @@
         },
         {
           "minutes": 30,
-          "price": 8,
+          "price": 8.0,
           "label": "30 минут"
         },
         {
           "minutes": 60,
-          "price": 14,
+          "price": 14.0,
           "label": "60 минут"
         },
         {
           "minutes": 180,
-          "price": 42,
+          "price": 42.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 63,
+          "price": 63.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 73,
+          "price": 73.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 144,
+          "price": 144.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 211,
+          "price": 211.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 349,
+          "price": 349.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 489,
+          "price": 489.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 959,
+          "price": 959.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 2055,
+          "price": 2055.0,
           "label": "30 суток"
         }
       ],
@@ -984,57 +984,57 @@
         },
         {
           "minutes": 30,
-          "price": 8,
+          "price": 8.0,
           "label": "30 минут"
         },
         {
           "minutes": 60,
-          "price": 14,
+          "price": 14.0,
           "label": "60 минут"
         },
         {
           "minutes": 180,
-          "price": 42,
+          "price": 42.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 63,
+          "price": 63.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 73,
+          "price": 73.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 144,
+          "price": 144.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 211,
+          "price": 211.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 349,
+          "price": 349.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 489,
+          "price": 489.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 959,
+          "price": 959.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 2055,
+          "price": 2055.0,
           "label": "30 суток"
         }
       ],
@@ -1072,52 +1072,52 @@
         },
         {
           "minutes": 180,
-          "price": 19,
+          "price": 19.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 29,
+          "price": 29.0,
           "label": "6 ч."
         },
         {
           "minutes": 540,
-          "price": 39,
+          "price": 39.0,
           "label": "9 ч."
         },
         {
           "minutes": 1440,
-          "price": 49,
+          "price": 49.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 96,
+          "price": 96.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 139,
+          "price": 139.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 229,
+          "price": 229.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 319,
+          "price": 319.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 629,
+          "price": 629.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1348,
+          "price": 1348.0,
           "label": "30 суток"
         }
       ],
@@ -1127,8 +1127,8 @@
     {
       "id": "hello-geely-atlas-new",
       "provider": "Hello",
-      "model": "Geely Atlas New",
-      "tag": "Официальный сайт · 2026-11-25",
+      "model": "Geely Atlas",
+      "tag": "Официальный сайт · 2026-12-05",
       "move": 0.43,
       "park": 0.23,
       "km": 0.67,
@@ -1140,57 +1140,57 @@
         },
         {
           "minutes": 30,
-          "price": 8,
+          "price": 8.0,
           "label": "30 минут"
         },
         {
           "minutes": 60,
-          "price": 14,
+          "price": 14.0,
           "label": "60 минут"
         },
         {
           "minutes": 180,
-          "price": 42,
+          "price": 42.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 63,
+          "price": 63.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 73,
+          "price": 73.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 144,
+          "price": 144.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 211,
+          "price": 211.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 349,
+          "price": 349.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 489,
+          "price": 489.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 959,
+          "price": 959.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 2055,
+          "price": 2055.0,
           "label": "30 суток"
         }
       ],
@@ -1223,47 +1223,47 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
@@ -1286,57 +1286,57 @@
         },
         {
           "minutes": 30,
-          "price": 8,
+          "price": 8.0,
           "label": "30 минут"
         },
         {
           "minutes": 60,
-          "price": 14,
+          "price": 14.0,
           "label": "60 минут"
         },
         {
           "minutes": 180,
-          "price": 42,
+          "price": 42.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 63,
+          "price": 63.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 73,
+          "price": 73.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 144,
+          "price": 144.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 211,
+          "price": 211.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 349,
+          "price": 349.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 489,
+          "price": 489.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 959,
+          "price": 959.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 2055,
+          "price": 2055.0,
           "label": "30 суток"
         }
       ],
@@ -1505,57 +1505,57 @@
         },
         {
           "minutes": 30,
-          "price": 8,
+          "price": 8.0,
           "label": "30 минут"
         },
         {
           "minutes": 60,
-          "price": 14,
+          "price": 14.0,
           "label": "60 минут"
         },
         {
           "minutes": 180,
-          "price": 42,
+          "price": 42.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 63,
+          "price": 63.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 73,
+          "price": 73.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 144,
+          "price": 144.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 211,
+          "price": 211.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 349,
+          "price": 349.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 489,
+          "price": 489.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 959,
+          "price": 959.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 2055,
+          "price": 2055.0,
           "label": "30 суток"
         }
       ],
@@ -1593,52 +1593,52 @@
         },
         {
           "minutes": 180,
-          "price": 19,
+          "price": 19.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 29,
+          "price": 29.0,
           "label": "6 ч."
         },
         {
           "minutes": 540,
-          "price": 39,
+          "price": 39.0,
           "label": "9 ч."
         },
         {
           "minutes": 1440,
-          "price": 49,
+          "price": 49.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 96,
+          "price": 96.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 139,
+          "price": 139.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 229,
+          "price": 229.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 319,
+          "price": 319.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 629,
+          "price": 629.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1348,
+          "price": 1348.0,
           "label": "30 суток"
         }
       ],
@@ -1661,57 +1661,57 @@
         },
         {
           "minutes": 30,
-          "price": 8,
+          "price": 8.0,
           "label": "30 минут"
         },
         {
           "minutes": 60,
-          "price": 14,
+          "price": 14.0,
           "label": "60 минут"
         },
         {
           "minutes": 180,
-          "price": 42,
+          "price": 42.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 63,
+          "price": 63.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 73,
+          "price": 73.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 144,
+          "price": 144.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 211,
+          "price": 211.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 349,
+          "price": 349.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 489,
+          "price": 489.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 959,
+          "price": 959.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 2055,
+          "price": 2055.0,
           "label": "30 суток"
         }
       ],
@@ -1749,52 +1749,52 @@
         },
         {
           "minutes": 180,
-          "price": 19,
+          "price": 19.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 29,
+          "price": 29.0,
           "label": "6 ч."
         },
         {
           "minutes": 540,
-          "price": 39,
+          "price": 39.0,
           "label": "9 ч."
         },
         {
           "minutes": 1440,
-          "price": 49,
+          "price": 49.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 96,
+          "price": 96.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 139,
+          "price": 139.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 229,
+          "price": 229.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 319,
+          "price": 319.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 629,
+          "price": 629.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1348,
+          "price": 1348.0,
           "label": "30 суток"
         }
       ],
@@ -1802,10 +1802,93 @@
       "url": "https://hello.by/cars/kia-rio-x-wrapped"
     },
     {
+      "id": "hello-lada-largus",
+      "provider": "Hello",
+      "model": "LADA Largus",
+      "tag": "Официальный сайт · 2026-12-05",
+      "move": 0.39,
+      "park": 0.15,
+      "km": 0.47,
+      "packages": [
+        {
+          "minutes": 1,
+          "price": 0.39,
+          "label": "1 минут"
+        },
+        {
+          "minutes": 30,
+          "price": 5.9,
+          "label": "30 минут"
+        },
+        {
+          "minutes": 60,
+          "price": 9.9,
+          "label": "60 минут"
+        },
+        {
+          "minutes": 120,
+          "price": 15.9,
+          "label": "120 минут"
+        },
+        {
+          "minutes": 180,
+          "price": 19.0,
+          "label": "3 ч."
+        },
+        {
+          "minutes": 360,
+          "price": 29.0,
+          "label": "6 ч."
+        },
+        {
+          "minutes": 540,
+          "price": 39.0,
+          "label": "9 ч."
+        },
+        {
+          "minutes": 1440,
+          "price": 49.0,
+          "label": "1 суток"
+        },
+        {
+          "minutes": 2880,
+          "price": 96.0,
+          "label": "2 суток"
+        },
+        {
+          "minutes": 4320,
+          "price": 139.0,
+          "label": "3 суток"
+        },
+        {
+          "minutes": 7200,
+          "price": 229.0,
+          "label": "5 суток"
+        },
+        {
+          "minutes": 10080,
+          "price": 319.0,
+          "label": "7 суток"
+        },
+        {
+          "minutes": 20160,
+          "price": 629.0,
+          "label": "14 суток"
+        },
+        {
+          "minutes": 43200,
+          "price": 1348.0,
+          "label": "30 суток"
+        }
+      ],
+      "source": "https://hello.by/cars/lada-largus",
+      "url": "https://hello.by/cars/lada-largus"
+    },
+    {
       "id": "hello-lada-niva",
       "provider": "Hello",
-      "model": "Lada Niva 4x4",
-      "tag": "Официальный сайт · 2026-11-25",
+      "model": "LADA Niva 4x4",
+      "tag": "Официальный сайт · 2026-12-05",
       "move": 0.75,
       "park": 0.15,
       "km": 0.73,
@@ -1817,37 +1900,37 @@
         },
         {
           "minutes": 1440,
-          "price": 59,
+          "price": 59.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 109,
+          "price": 109.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 159,
+          "price": 159.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 259,
+          "price": 259.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 359,
+          "price": 359.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 709,
+          "price": 709.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1519,
+          "price": 1519.0,
           "label": "30 суток"
         }
       ],
@@ -1857,8 +1940,8 @@
     {
       "id": "hello-mini-clubman",
       "provider": "Hello",
-      "model": "Mini Clubman",
-      "tag": "Официальный сайт · 2026-11-25",
+      "model": "MINI Clubman",
+      "tag": "Официальный сайт · 2026-12-05",
       "move": 0.37,
       "park": 0.21,
       "km": 0.61,
@@ -1880,47 +1963,47 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
@@ -1930,8 +2013,8 @@
     {
       "id": "hello-mini-cooper",
       "provider": "Hello",
-      "model": "Mini Cooper",
-      "tag": "Официальный сайт · 2026-11-25",
+      "model": "MINI Cooper",
+      "tag": "Официальный сайт · 2026-12-05",
       "move": 0.37,
       "park": 0.21,
       "km": 0.61,
@@ -1953,47 +2036,47 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
@@ -2015,8 +2098,8 @@
     {
       "id": "hello-mini-countryman-d",
       "provider": "Hello",
-      "model": "Mini Countryman D",
-      "tag": "Официальный сайт · 2026-11-25",
+      "model": "MINI Countryman D",
+      "tag": "Официальный сайт · 2026-12-05",
       "move": 0.43,
       "park": 0.21,
       "km": 0.61,
@@ -2038,47 +2121,47 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
@@ -2111,47 +2194,47 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
@@ -2189,52 +2272,52 @@
         },
         {
           "minutes": 180,
-          "price": 19,
+          "price": 19.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 29,
+          "price": 29.0,
           "label": "6 ч."
         },
         {
           "minutes": 540,
-          "price": 39,
+          "price": 39.0,
           "label": "9 ч."
         },
         {
           "minutes": 1440,
-          "price": 49,
+          "price": 49.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 96,
+          "price": 96.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 139,
+          "price": 139.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 229,
+          "price": 229.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 319,
+          "price": 319.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 629,
+          "price": 629.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1348,
+          "price": 1348.0,
           "label": "30 суток"
         }
       ],
@@ -2350,52 +2433,52 @@
         },
         {
           "minutes": 180,
-          "price": 19,
+          "price": 19.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 29,
+          "price": 29.0,
           "label": "6 ч."
         },
         {
           "minutes": 540,
-          "price": 39,
+          "price": 39.0,
           "label": "9 ч."
         },
         {
           "minutes": 1440,
-          "price": 49,
+          "price": 49.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 96,
+          "price": 96.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 139,
+          "price": 139.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 229,
+          "price": 229.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 319,
+          "price": 319.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 629,
+          "price": 629.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1348,
+          "price": 1348.0,
           "label": "30 суток"
         }
       ],
@@ -2506,47 +2589,47 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
@@ -2579,135 +2662,52 @@
         },
         {
           "minutes": 180,
-          "price": 31,
+          "price": 31.0,
           "label": "3 ч."
         },
         {
           "minutes": 360,
-          "price": 41,
+          "price": 41.0,
           "label": "6 ч."
         },
         {
           "minutes": 1440,
-          "price": 69,
+          "price": 69.0,
           "label": "1 суток"
         },
         {
           "minutes": 2880,
-          "price": 129,
+          "price": 129.0,
           "label": "2 суток"
         },
         {
           "minutes": 4320,
-          "price": 189,
+          "price": 189.0,
           "label": "3 суток"
         },
         {
           "minutes": 7200,
-          "price": 309,
+          "price": 309.0,
           "label": "5 суток"
         },
         {
           "minutes": 10080,
-          "price": 429,
+          "price": 429.0,
           "label": "7 суток"
         },
         {
           "minutes": 20160,
-          "price": 849,
+          "price": 849.0,
           "label": "14 суток"
         },
         {
           "minutes": 43200,
-          "price": 1819,
+          "price": 1819.0,
           "label": "30 суток"
         }
       ],
       "source": "https://hello.by/cars/volkswagen-tiguan",
       "url": "https://hello.by/cars/volkswagen-tiguan"
-    },
-    {
-      "id": "hello-lada-largus",
-      "provider": "Hello",
-      "model": "фургона Lada Largus, МКПП",
-      "tag": "Официальный сайт · 2026-11-25",
-      "move": 0.39,
-      "park": 0.15,
-      "km": 0.47,
-      "packages": [
-        {
-          "minutes": 1,
-          "price": 0.39,
-          "label": "1 минут"
-        },
-        {
-          "minutes": 30,
-          "price": 5.9,
-          "label": "30 минут"
-        },
-        {
-          "minutes": 60,
-          "price": 9.9,
-          "label": "60 минут"
-        },
-        {
-          "minutes": 120,
-          "price": 15.9,
-          "label": "120 минут"
-        },
-        {
-          "minutes": 180,
-          "price": 19,
-          "label": "3 ч."
-        },
-        {
-          "minutes": 360,
-          "price": 29,
-          "label": "6 ч."
-        },
-        {
-          "minutes": 540,
-          "price": 39,
-          "label": "9 ч."
-        },
-        {
-          "minutes": 1440,
-          "price": 49,
-          "label": "1 суток"
-        },
-        {
-          "minutes": 2880,
-          "price": 96,
-          "label": "2 суток"
-        },
-        {
-          "minutes": 4320,
-          "price": 139,
-          "label": "3 суток"
-        },
-        {
-          "minutes": 7200,
-          "price": 229,
-          "label": "5 суток"
-        },
-        {
-          "minutes": 10080,
-          "price": 319,
-          "label": "7 суток"
-        },
-        {
-          "minutes": 20160,
-          "price": 629,
-          "label": "14 суток"
-        },
-        {
-          "minutes": 43200,
-          "price": 1348,
-          "label": "30 суток"
-        }
-      ],
-      "source": "https://hello.by/cars/lada-largus",
-      "url": "https://hello.by/cars/lada-largus"
     }
   ]
 }
