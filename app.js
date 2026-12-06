@@ -2746,7 +2746,11 @@ const hoursRates=(v,km)=>km<=0?0: v.hourKmRate[Math.min(4,km)];
 function anytimeOptions(v,t,distance,drive,stop,includeApprox){
  if(t>2880) return []; // other 2–5 day options were not observable; avoid confidently wrong recommendations
  let options=[];
- if(distance===0) options.push({label:'Минутный',cost:round2(drive*v.move+stop*v.park),status:'подтверждено',base:drive*v.move+stop*v.park,kmCharge:0,over:0,extraKm:0});
+ const minuteBase=drive*v.move+stop*v.park;
+ const minuteKmKnown=Number.isFinite(v.minuteKm)&&v.minuteKm>=0;
+ const minuteKmCharge=minuteKmKnown?distance*v.minuteKm:0;
+ const minuteEstimated=distance>0&&!minuteKmKnown;
+ options.push({label:'Минутный',cost:round2(minuteBase+minuteKmCharge),status:minuteEstimated?'ориентировочно':'подтверждено',base:minuteBase,kmCharge:minuteKmCharge,over:0,extraKm:0,notes:minuteEstimated?'Расчёт по времени без доплаты за пробег: отдельная ставка за км не подтверждена.':null});
  for(const [specialKey,s] of Object.entries(v.specials)){
   const extra=Math.max(0,t-s.minutes);
   const afterDrive=drive+stop>0?extra*drive/(drive+stop):0, afterPark=extra-afterDrive;
@@ -3173,7 +3177,7 @@ function calcAll(){
   let label=compactLabel(o.label).replace(/^([\d]+) ч \+ /,'$1 ч и ').replace(/^1 сутки \+ /,'1 сутки и ');
   const additions=[];
   if(o.extraKm>0) additions.push(`докупить ${o.extraKm.toLocaleString('ru-RU')} км`);
-  else if(d>0&&o.kmCharge>0&&((r.v.provider==='Anytime'&&Object.values(r.v.specials).some(s=>s.label===o.label))||(r.v.provider==='Hello'&&o.label.startsWith('Абонемент')))) additions.push(`оплатить ${d.toLocaleString('ru-RU')} км отдельно`);
+  else if(d>0&&o.kmCharge>0&&((r.v.provider==='Anytime'&&(o.label==='Минутный'||Object.values(r.v.specials).some(s=>s.label===o.label)))||(r.v.provider==='Hello'&&o.label.startsWith('Абонемент')))) additions.push(`оплатить ${d.toLocaleString('ru-RU')} км отдельно`);
   if(o.cap&&t>o.cap) additions.push(`перерасход ${timeText(t-o.cap)}`);
   return `Тариф: ${label}${additions.length?' + '+additions.join(' + '):''}`;
  };
@@ -3214,6 +3218,7 @@ function calcAll(){
    const tariffrow=document.createElement('div');tariffrow.className='tariffrow';
    const rec=document.createElement('div');rec.className='recommended';rec.textContent=compactLabel(best.label);
    const amount=document.createElement('div');amount.className='amount';const mainPrice=document.createElement('span');mainPrice.textContent=priceText(pr,best);const currency=document.createElement('small');currency.textContent='BYN';amount.append(mainPrice,document.createTextNode(' '),currency);tariffrow.append(rec,amount);header.append(model,tariffrow);
+   if(service==='Anytime'&&best.label==='Минутный'&&best.notes){const note=document.createElement('div');note.className='note';note.textContent=best.notes;header.append(note);}
    if(best.mixed){const note=document.createElement('div');note.className='mixed-note';note.textContent=best.mixDetail;header.append(note);}
    else if(service==='Hello'){
     const mix=r.options.find(o=>o.mixed);
@@ -3230,7 +3235,7 @@ function calcAll(){
    btn.onclick=()=>{container.classList.toggle('open');const open=container.classList.contains('open');btn.textContent=open?'Скрыть тарифы ⌃':'Другие тарифы ⌄';btn.setAttribute('aria-expanded',String(open));};foot.append(btn);
    if(r.options.length===1){const msg=document.createElement('div');msg.className='note';msg.textContent='Других тарифов для этих условий нет.';plans.append(msg);}
    r.options.slice(1).forEach(o=>{const line=document.createElement('div');line.className='planline';const li=document.createElement('div');const heading=document.createElement('div');heading.textContent=compactLabel(o.label);
-    const terms=document.createElement('div');terms.className='note';let parts=[`База ${fmt(o.base)} BYN`];if(o.kmCharge)parts.push(`км ${fmt(o.kmCharge)} BYN`);if(o.over)parts.push(`перерасход ${fmt(o.over)} BYN`);terms.textContent=o.mixed?o.mixDetail:parts.join(' · ');li.append(heading,terms);
+    const terms=document.createElement('div');terms.className='note';let parts=[`База ${fmt(o.base)} BYN`];if(o.kmCharge)parts.push(`км ${fmt(o.kmCharge)} BYN`);if(o.over)parts.push(`перерасход ${fmt(o.over)} BYN`);if(pr.provider==='Anytime'&&o.label==='Минутный'&&o.notes)parts.push(o.notes);terms.textContent=o.mixed?o.mixDetail:parts.join(' · ');li.append(heading,terms);
     const bonus=bonusAmount(pr,o.cost);if(bonus>0){const hint=document.createElement('div');hint.className='bonushint';hint.textContent=`цена: ${fmtFinalPrice(o.cost)} · бонус: ${fmtFinalPrice(bonus)}`;li.append(hint);}
     const price=document.createElement('strong');price.textContent=`${priceText(pr,o)} BYN`;line.append(li,price);plans.append(line);});
    const source=document.createElement('div');source.className='note';source.style.marginTop='6px';
