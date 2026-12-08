@@ -446,6 +446,21 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
  .dashboard-inputs .hello-segment-fields .timepair>div{flex:0 0 70px;width:70px}
  .dashboard-inputs .hello-segment-fields .timepair input[type=number]{width:70px;min-width:70px}
 }
+
+/* Center the working area on wide screens and leave breathing room between Hello fields. */
+.wrap{max-width:1240px}
+@media(min-width:1100px){
+ .wrap{max-width:1240px}
+ .dashboard-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+ .dashboard-inputs .route-entry{grid-template-columns:minmax(180px,230px) max-content}
+ .dashboard-inputs .hello-segment-fields{grid-template-columns:minmax(0,1fr) 66px;gap:8px}
+ .dashboard-inputs .hello-segment-fields .timepair{gap:6px}
+ .dashboard-inputs .hello-segment-fields .timepair>div{flex:0 0 64px;width:64px}
+ .dashboard-inputs .hello-segment-fields .timepair input[type=number]{width:64px;min-width:64px}
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field){width:66px}
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field)>input[type=number]{width:66px}
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field) .route-field-status{width:66px;max-width:66px}
+}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -499,4 +514,4 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261217" defer></script></body></html>
+<script src="./app.js?v=20261218" defer></script></body></html>
