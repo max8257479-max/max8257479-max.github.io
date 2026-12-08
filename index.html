@@ -182,6 +182,39 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 .summary:has(.winner){background:#fff;border-color:#e7e9ef;box-shadow:none}
 .summary h2.winner,.summary:has(.winner) .saving{color:#5365dc}
 .summary:has(.winner) .winning-tariff{border-color:#e5e8f2;color:#5365dc;background:#fafaff}
+
+/* Fit the route and tariff inputs within one desktop viewport. */
+@media(min-width:900px) and (min-height:700px){
+ .wrap{padding-top:10px;padding-bottom:24px}
+ header{margin-bottom:10px}
+ .panel{padding:14px}
+ .route-panel{margin-bottom:10px;padding-bottom:10px}
+ .route-head{margin-bottom:5px}
+ .route-entry input{height:40px;padding:8px 10px}
+ .route-entry button{min-height:40px}
+ .route-status:not(:empty){margin-top:3px}
+ .route-details{margin-top:5px}
+ .route-details summary{padding:7px 10px;font-size:12px}
+ .route-attribution{margin-top:4px}
+ .trip-inputs{gap:10px}
+ .field input,.field select,.waiting output,.hello-derived-grid output{height:40px;min-height:40px;padding:8px 10px}
+ .field label,.timefield legend{margin-bottom:4px}
+ .field small{margin-top:2px}
+ .trip-distance-field,.trip-total-time-field{padding:7px 8px}
+ .hello-inputs{margin-top:10px;padding:11px}
+ .hello-inputs-head{margin-bottom:7px}
+ .hello-inputs-head p{margin-top:2px}
+ .hello-segments{gap:10px}
+ .hello-segment-card{padding:9px 10px}
+ .hello-segment-card h4{margin:0 0 6px}
+ .hello-segment-fields{gap:8px}
+ .hello-summary-row{gap:10px;margin-top:9px}
+ .hello-subgroup{padding-top:8px}
+ .hello-subgroup h4{margin:0 0 6px}
+ .hello-derived-grid{gap:8px}
+ .controls{margin-top:8px;gap:7px}
+ button.chip,.btnsecondary{padding:6px 10px}
+}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -235,4 +268,4 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 </div>
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261209" defer></script></body></html>
+<script src="./app.js?v=20261210" defer></script></body></html>
