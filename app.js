@@ -2819,9 +2819,8 @@ const timeText=m=>[Math.floor(m/60)?`${Math.floor(m/60)} ч`:'',m%60?`${m%60} м
 
 const ROUTE_STATUS_DEFAULT='';
 let routeRequestId=0,routeInFlightUrl='',lastAppliedRouteLink='',lastRouteRequestAt=0;
-let routeInputTimer=null,routeImported=false,applyingRouteValues=false,routePointCount=0,routeLegCount=0,routePendingEditVersion=null,routeSourceLabel='',routeSpreadCount=0,routeProviderWarning='';
+let routeInputTimer=null,routeImported=false,applyingRouteValues=false,routePointCount=0,routeLegCount=0,routeSourceLabel='',routeSpreadCount=0,routeProviderWarning='';
 const routeFieldManual={km:false,totalDrive:false,firstDrive:false,firstKm:false,lastDrive:false,lastKm:false};
-const routeFieldEditVersion={km:0,totalDrive:0,firstDrive:0,firstKm:0,lastDrive:0,lastKm:0};
 let tripTimeManual=false;
 function readTimePair(prefix){return Math.round(safe($(prefix+'Hours').value)*60+safe($(prefix+'Minutes').value));}
 function writeTimePair(prefix,totalMinutes){
@@ -3035,15 +3034,13 @@ function renderRouteLegDetails(legs,comparisons){
 function markRouteFieldManual(key){
  if(applyingRouteValues)return;
  routeFieldManual[key]=true;
- routeFieldEditVersion[key]++;
  updateRouteFieldStatuses();
 }
-async function calculateRouteFromYandexLink(force=false,editVersionAtLink=null){
+async function calculateRouteFromYandexLink(force=false){
  const raw=$('routeUrl').value.trim(),status=$('routeStatus'),button=$('routeCalculate');
  if(!raw){status.textContent=ROUTE_STATUS_DEFAULT;status.className='route-status';return;}
  if((!force&&raw===lastAppliedRouteLink)||raw===routeInFlightUrl)return;
  const requestId=++routeRequestId;
- const editVersionSnapshot=editVersionAtLink||{...routeFieldEditVersion};
  routeInFlightUrl=raw;
  button.disabled=true;button.textContent='Загружаем…';
  status.className='route-status';status.textContent='Сравниваю три бесплатных маршрутизатора…';
@@ -3068,18 +3065,18 @@ async function calculateRouteFromYandexLink(force=false,editVersionAtLink=null){
   const combined=combineRouteEngineResults(results,points.length-1);
   const totals=summarizeRouteLegs(combined.legs);
   if(requestId!==routeRequestId)return;
-  const changedDuringLoad=Object.keys(routeFieldEditVersion).filter(key=>routeFieldEditVersion[key]!==editVersionSnapshot[key]);
   applyingRouteValues=true;
   try{
-   if(!changedDuringLoad.includes('km'))$('km').value=totals.totalKm.toFixed(1);
-   if(!changedDuringLoad.includes('totalDrive'))writeTimePair('driveTime',totals.totalMinutes);
-   if(!changedDuringLoad.includes('firstDrive'))writeTimePair('firstDrive',totals.firstDriveMinutes);
-   if(!changedDuringLoad.includes('firstKm'))$('firstKm').value=totals.firstKm.toFixed(1);
-   if(!changedDuringLoad.includes('lastDrive'))writeTimePair('lastDrive',totals.lastDriveMinutes);
-   if(!changedDuringLoad.includes('lastKm'))$('lastKm').value=totals.lastKm.toFixed(1);
+   $('km').value=totals.totalKm.toFixed(1);
+   writeTimePair('driveTime',totals.totalMinutes);
+   writeTimePair('firstDrive',totals.firstDriveMinutes);
+   $('firstKm').value=totals.firstKm.toFixed(1);
+   writeTimePair('lastDrive',totals.lastDriveMinutes);
+   $('lastKm').value=totals.lastKm.toFixed(1);
   }finally{applyingRouteValues=false;}
-  if(!tripTimeManual)syncTripTimeFromParts();
-  Object.keys(routeFieldManual).forEach(key=>routeFieldManual[key]=changedDuringLoad.includes(key));
+  Object.keys(routeFieldManual).forEach(key=>routeFieldManual[key]=false);
+  tripTimeManual=false;
+  syncTripTimeFromParts();
   routeImported=true;
   routePointCount=points.length;
   routeLegCount=combined.legs.length;
@@ -3280,23 +3277,19 @@ for(const id of ['tripHours','tripMinutes'])$(id).addEventListener('input',()=>{
 $('routeCalculate').addEventListener('click',()=>{
  if(routeInputTimer)clearTimeout(routeInputTimer);
  routeInputTimer=null;
- const snapshot=routePendingEditVersion||{...routeFieldEditVersion};
- routePendingEditVersion=null;
- calculateRouteFromYandexLink(true,snapshot);
+ calculateRouteFromYandexLink(true);
 });
 $('routeUrl').addEventListener('change',()=>{
  if(routeInputTimer)clearTimeout(routeInputTimer);
  routeInputTimer=null;
- const snapshot=routePendingEditVersion||{...routeFieldEditVersion};
- routePendingEditVersion=null;
- calculateRouteFromYandexLink(false,snapshot);
+ calculateRouteFromYandexLink(false);
 });
 $('routeUrl').addEventListener('input',()=>{
  const value=$('routeUrl').value.trim(),status=$('routeStatus'),button=$('routeCalculate');
  if(routeInputTimer)clearTimeout(routeInputTimer);
  routeInputTimer=null;
  if(!value){
-  routeRequestId++;routeInFlightUrl='';routeImported=false;routePointCount=0;routeLegCount=0;lastAppliedRouteLink='';routePendingEditVersion=null;routeSourceLabel='';routeSpreadCount=0;routeProviderWarning='';
+  routeRequestId++;routeInFlightUrl='';routeImported=false;routePointCount=0;routeLegCount=0;lastAppliedRouteLink='';routeSourceLabel='';routeSpreadCount=0;routeProviderWarning='';
   button.disabled=false;button.textContent='Обновить по ссылке';
   status.textContent=ROUTE_STATUS_DEFAULT;status.className='route-status';
   $('routeDetails').hidden=true;$('routeLegList').replaceChildren();
@@ -3305,20 +3298,16 @@ $('routeUrl').addEventListener('input',()=>{
  }
  if(value===lastAppliedRouteLink){
   if(routeInFlightUrl){routeRequestId++;routeInFlightUrl='';button.disabled=false;button.textContent='Обновить по ссылке';}
-  routePendingEditVersion=null;
-  updateRouteFieldStatuses();
+   updateRouteFieldStatuses();
   return;
  }
  routeRequestId++;routeInFlightUrl='';
- if(!routePendingEditVersion)routePendingEditVersion={...routeFieldEditVersion};
  button.disabled=false;button.textContent='Обновить по ссылке';
  status.textContent='Ссылка изменена. Подготавливаю новый маршрут…';status.className='route-status';
  $('routeDetails').hidden=true;$('routeLegList').replaceChildren();
  routeInputTimer=setTimeout(()=>{
   routeInputTimer=null;
-  const snapshot=routePendingEditVersion||{...routeFieldEditVersion};
-  routePendingEditVersion=null;
-  calculateRouteFromYandexLink(false,snapshot);
+  calculateRouteFromYandexLink(false);
  },650);
 });
 for(const chip of document.querySelectorAll('[data-provider]'))chip.addEventListener('click',()=>{provider=chip.dataset.provider;document.querySelectorAll('[data-provider]').forEach(c=>c.classList.toggle('active',c===chip));calcAll();});
@@ -3328,7 +3317,7 @@ $('reset').addEventListener('click',()=>{
  tripTimeManual=false;syncTripTimeFromParts();
  $('routeUrl').value='';
  if(routeInputTimer)clearTimeout(routeInputTimer);
- routeInputTimer=null;routeRequestId++;routeInFlightUrl='';lastAppliedRouteLink='';routeImported=false;routePointCount=0;routeLegCount=0;routePendingEditVersion=null;routeSourceLabel='';routeSpreadCount=0;routeProviderWarning='';applyingRouteValues=false;tripTimeManual=false;
+ routeInputTimer=null;routeRequestId++;routeInFlightUrl='';lastAppliedRouteLink='';routeImported=false;routePointCount=0;routeLegCount=0;routeSourceLabel='';routeSpreadCount=0;routeProviderWarning='';applyingRouteValues=false;tripTimeManual=false;
  Object.keys(routeFieldManual).forEach(key=>routeFieldManual[key]=false);
  $('routeStatus').textContent=ROUTE_STATUS_DEFAULT;$('routeStatus').className='route-status';
  $('routeDetails').hidden=true;$('routeLegList').replaceChildren();
