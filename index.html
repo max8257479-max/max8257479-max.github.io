@@ -660,9 +660,11 @@ body{background:#f4f6f9;line-height:1.42}
  .dashboard-results .servicehead{min-height:0;padding:8px 10px;gap:8px}
 }
 @media(max-width:1199px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ .wrap{height:auto;min-height:100vh;display:block;max-width:1000px}
  .dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
  .dashboard-inputs,.dashboard-results{width:100%;min-width:0}
- .dashboard-inputs>.panel{height:auto;display:block;max-width:680px;margin-inline:auto}
+ .dashboard-inputs>.panel{height:auto;display:block;max-width:500px;margin-inline:auto}
  .dashboard-inputs .hello-inputs{display:block;min-height:0;margin-top:12px;padding:10px}
  .dashboard-results{display:flex;flex-direction:column;gap:10px}
  .dashboard-results .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
