@@ -410,6 +410,25 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
  .dashboard-results .carbottom{padding:6px 8px}
  .dashboard-results .detailbtn,.dashboard-results .showmodels{padding:4px 0}
 }
+
+/* Let enlarged text and values fit while keeping the desktop grid compact. */
+@media(min-width:1100px){
+ .dashboard-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .dashboard-inputs>.panel{padding:14px}
+ .dashboard-inputs .route-entry{grid-template-columns:minmax(180px,260px) max-content;gap:8px}
+ .dashboard-inputs .timepair{gap:6px}
+ .dashboard-inputs .timepair>div{flex:0 0 70px;width:70px}
+ .dashboard-inputs .timepair input[type=number]{width:70px;min-width:70px}
+ .dashboard-inputs .hello-inputs{padding:10px}
+ .dashboard-inputs .hello-segments{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dashboard-inputs .hello-segment-card{width:100%;padding:7px}
+ .dashboard-inputs .hello-segment-fields{grid-template-columns:minmax(0,1fr) 85px;gap:6px}
+ .dashboard-inputs .hello-segment-fields .hello-time-field{min-width:0}
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field){width:85px}
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field)>input[type=number]{width:85px}
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field) .route-field-status{width:85px;max-width:85px}
+ .hello-derived-grid output{max-width:180px;white-space:nowrap}
+}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -463,4 +482,4 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261215" defer></script></body></html>
+<script src="./app.js?v=20261216" defer></script></body></html>
