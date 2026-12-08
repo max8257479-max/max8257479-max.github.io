@@ -339,6 +339,18 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
  .dashboard-results .serviceboard{height:auto;align-self:start;overflow:visible}
  .dashboard-results .servicelist{flex:0 0 auto;overflow:visible;align-content:start}
 }
+
+/* Compact numeric entry cells and tariff rows on the two-column desktop view. */
+@media(min-width:1100px){
+ .dashboard-inputs .timepair{display:flex;justify-content:flex-start;gap:6px}
+ .dashboard-inputs .timepair>div{flex:0 0 58px;width:58px}
+ .dashboard-inputs .timepair input[type=number]{width:58px;min-width:0;padding-inline:5px}
+ .dashboard-inputs .trip-distance-field>input[type=number],
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field)>input[type=number]{width:116px;max-width:100%;min-width:0;padding-inline:7px}
+ .dashboard-results .tariffrow{justify-content:flex-start;gap:12px}
+ .dashboard-results .tariffrow .amount{text-align:left}
+ .dashboard-results .planline{grid-template-columns:max-content max-content;justify-content:start;gap:12px}
+}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -392,4 +404,4 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261213" defer></script></body></html>
+<script src="./app.js?v=20261214" defer></script></body></html>
