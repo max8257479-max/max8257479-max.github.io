@@ -174,12 +174,9 @@ def test_route_import_updates_first_and_last_legs_and_keeps_manual_edits_indepen
     assert "Первый и последний участки — минутный тариф, середина — абонемент ч+км" in html
     assert 'class="field timefield trip-total-time-field"' in html
     assert 'label for="tripHours">Время всей поездки</label>' in html
-    assert ".trip-inputs{grid-template-columns:repeat(4,minmax(0,1fr))" in html
-    assert ".trip-distance-field,.trip-total-time-field{padding:9px 10px" in html
-    assert "background:linear-gradient(135deg,#f4f8fc 0%,#f9fbfd 100%)" in html
     assert 'class="hello-summary-row"' in html
-    assert ".hello-summary-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))" in html
-    assert "@media(max-width:600px){.hello-summary-row{grid-template-columns:1fr}}" in html
+    assert 'id="routeDetails"' in html and 'id="routeStatus"' in html
+    assert "#routeDetails, #routeStatus:not(.error) { display: none; }" in html
     assert "Автоматически: время за рулём + время на места" not in html
     assert "outerDriveHours" not in app and "outerDriveHours" not in html
     assert 'id="outerKm"' not in html
