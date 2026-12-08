@@ -43,10 +43,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 12px; align-items: start; }
 .panel, .dashboard-results { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 13px; }
 .route-panel { padding-bottom: 11px; border-bottom: 1px solid var(--line); }
-.route-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 6px; }
-.route-head label { font-weight: 700; }
-.route-head span, .route-attribution { font-size: 12px; color: var(--muted); }
-.route-attribution { margin-top: 7px; }
+.route-attribution { margin-top: 7px; font-size: 12px; color: var(--muted); }
 .route-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .route-entry input, .field input, .field output {
   width: 100%;
@@ -61,7 +58,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 }
 .field input[type=number] { appearance: textfield; }
 .field input::-webkit-inner-spin-button, .field input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-.route-entry input::placeholder { color: #657087; }
+.route-entry input::placeholder { color: #747d8a; font-size: 12px; opacity: 1; }
 .route-entry button, .chip, .btnsecondary, .showmodels {
   min-height: 35px;
   padding: 5px 10px;
@@ -91,9 +88,9 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   gap: 10px;
   margin-block: 10px 12px;
   padding: 10px;
-  border: 1px solid #b8c9f1;
+  border: 1px solid #e4e6eb;
   border-radius: var(--radius);
-  background: #edf3ff;
+  background: #f8f9fb;
 }
 .field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .field label, .field legend { display: block; padding: 0; margin: 0 0 5px; font-size: 13px; font-weight: 650; }
@@ -127,14 +124,15 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .summary {
   --summary-heading-size: clamp(17px, 1.55vw, 23px);
   --summary-secondary-size: 14px;
+  --tariff-scale: .7;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto;
   gap: 10px;
   padding: 5px;
   align-items: stretch;
-  border: 1px solid var(--accent-line);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f5f6ff;
+  background: #fafbfc;
 }
 .summary-identity, .summary-details {
   align-self: center;
@@ -142,7 +140,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   padding: 6px 7px;
 }
 .summary-identity { grid-column: 1; }
-.summary-details { grid-column: 2; }
+.summary-details { grid-column: 2; padding: 4px 5px; }
 .summary-price { grid-column: 3; }
 .summary:has(.summary-identity:not(.has-choice)) .summary-identity { grid-column: 1 / -1; }
 .summary-details:not(:has(#winningTariff:not([hidden]), #grossPrice:not([hidden]), #paymentNote:not([hidden]))) { display: none; }
@@ -165,46 +163,45 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   align-content: center;
   justify-items: center;
   gap: 5px;
-  padding: 9px 15px 9px 23px;
-  border-radius: 11px;
+  padding: 9px 15px;
+  border-radius: 9px;
   background: #404bc0;
   color: #fff;
-  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
 }
 #winningPrice { font-size: clamp(21px, 2vw, 30px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bonus-suffix { padding: 2px 7px; border-radius: 6px; background: #eef0ff; color: #303caa; font-size: 12px; font-weight: 650; }
-.winning-tariff { display: flex; flex-wrap: wrap; gap: 4px; }
+.winning-tariff { display: flex; flex-wrap: wrap; gap: 3px; }
 .tariff-chip {
   max-width: 100%;
-  padding: 4px 7px;
-  border: 1px solid var(--accent-line);
+  padding: 3px 5px;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  font-size: var(--summary-secondary-size);
+  font-size: calc(var(--summary-secondary-size) * var(--tariff-scale));
 }
 .tariff-chip:first-child {
   background: #e9edff;
   color: #28358a;
-  font-size: var(--summary-heading-size);
+  font-size: calc(var(--summary-heading-size) * var(--tariff-scale));
   font-weight: 700;
   line-height: 1.2;
 }
-.summary-meta { margin-top: 4px; color: var(--muted); font-size: 12px; }
-.summary-meta #grossPrice { font-size: var(--summary-secondary-size); font-weight: 650; }
+.summary-meta { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.summary-meta #grossPrice { font-size: calc(var(--summary-secondary-size) * var(--tariff-scale)); font-weight: 650; }
 .summary-meta:not(:has(> :not([hidden]))) { display: none; }
 @media (max-width: 450px) {
   .summary { grid-template-columns: minmax(0, 1fr); }
   .summary-details, .summary-price { grid-column: 1; }
-  .summary-price { clip-path: none; padding: 8px 10px; }
+  .summary-price { padding: 8px 10px; }
 }
-.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: start; }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .results.single { grid-template-columns: minmax(0, 1fr); }
-.serviceboard { min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
+.serviceboard { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
 .servicehead { display: flex; align-items: center; min-height: 46px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
 .servicebrand { display: flex; align-items: center; gap: 7px; }
 .servicehead h3 { margin: 0; font-size: 19px; line-height: 1.2; }
 .servicelogo { display: block; width: 53px; height: 25px; object-fit: contain; }
 .servicelogo.hello { height: 31px; }
-.servicelist { display: grid; gap: 7px; padding: 7px; }
+.servicelist { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 7px; }
 .serviceempty { padding: 8px; color: var(--muted); }
 .car { min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; }
 .carhead { display: grid; gap: 2px; }
@@ -224,7 +221,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .carbottom { margin-top: 3px; }
 .detailbtn { min-height: 24px; padding: 2px 0; border: 0; background: transparent; color: #3744b6; font-size: 12px; font-weight: 650; }
 .detailbtn:hover { text-decoration: underline; }
-.showmodels { width: 100%; min-height: 30px; font-size: 13px; }
+.showmodels { width: 100%; min-height: 30px; margin-top: auto; font-size: 13px; }
 .plans { display: none; margin-top: 4px; border-top: 1px solid var(--line); font-size: 13px; }
 .car.open .plans { display: block; }
 .planline { padding: 5px 0; border-bottom: 1px solid var(--line); }
@@ -248,8 +245,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 }
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
- <div class="route-head"><label for="routeUrl">Ссылка маршрута</label><span>Ссылка на Яндекс Карты</span></div>
- <div class="route-entry"><input id="routeUrl" type="url" inputmode="url" placeholder="Ссылка маршрута" autocomplete="off"><button id="routeCalculate" type="button">Обновить по ссылке</button></div>
+ <div class="route-entry"><input id="routeUrl" type="url" inputmode="url" aria-label="Ссылка на Яндекс Карты" placeholder="Ссылка на Яндекс Карты" autocomplete="off"><button id="routeCalculate" type="button">Обновить по ссылке</button></div>
  <div id="routeStatus" class="route-status" aria-live="polite"></div>
  <details id="routeDetails" class="route-details" hidden><summary id="routeDetailsSummary">Проверить участки маршрута</summary><div id="routeLegList" class="route-leg-list"></div></details>
  <div class="route-attribution">Медиана результатов <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>, <a href="https://valhalla.github.io/valhalla/" target="_blank" rel="noopener">Valhalla</a>, <a href="https://brouter.de/" target="_blank" rel="noopener">BRouter</a> · Данные <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap (ODbL)</a></div>
