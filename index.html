@@ -4,7 +4,7 @@
 <style>
 :root {
   color-scheme: light;
-  --background: #eff2f9;
+  --background: #eaf0f9;
   --surface: #fff;
   --soft: #f7f8fb;
   --ink: #202639;
@@ -89,7 +89,11 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .83fr) repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-block: 12px;
+  margin-block: 10px 12px;
+  padding: 10px;
+  border: 1px solid #b8c9f1;
+  border-radius: var(--radius);
+  background: #edf3ff;
 }
 .field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .field label, .field legend { display: block; padding: 0; margin: 0 0 5px; font-size: 13px; font-weight: 650; }
@@ -100,7 +104,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .field .route-field-status.imported { color: #3c48b1; }
 .field .route-field-status.manual { color: #80570b; }
 
-.hello-inputs { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); }
+.hello-inputs { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
 .hello-inputs h3 { margin: 0; font-size: 20px; line-height: 1.2; }
 .hello-inputs-head p { margin: 3px 0 9px; font-size: 13px; color: var(--muted); }
 .hello-segments, .hello-summary-row {
@@ -122,33 +126,50 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .dashboard-results { display: grid; gap: 10px; }
 .summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
-  padding: 9px 10px;
+  padding: 5px;
   border: 1px solid var(--accent-line);
-  border-radius: 10px;
-  background: var(--accent-soft);
+  border-radius: 12px;
+  background: #f5f6ff;
 }
+.summary-content { min-width: 0; padding: 5px 7px; }
+.summary-title { display: flex; align-items: center; gap: 8px; }
+.summary-title h2 { margin: 0; color: #28358a; font-size: clamp(17px, 1.55vw, 23px); line-height: 1.2; }
 .summary-mark {
   display: grid;
   place-items: center;
-  width: 37px;
-  height: 37px;
+  flex: 0 0 32px;
+  height: 32px;
   border-radius: 8px;
   background: var(--accent);
   color: #fff;
-  font-size: 21px;
+  font-size: 17px;
 }
-.summary:not(:has(#winningModel:not([hidden]))) .summary-mark { display: none; }
-.summary:not(:has(#winningModel:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
-.summary-main, .summary-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; }
-.summary-main { color: #343fa8; }
-.summary h2, .winning-model { margin: 0; font-size: clamp(16px, 1.45vw, 22px); font-weight: 750; line-height: 1.22; }
-.bonus-suffix { font-size: 12px; display: inline-block; border-radius: 5px; background: #fff; padding: 2px 5px; margin-inline-start: 4px; vertical-align: middle; }
-.summary-meta, #trip { color: var(--muted); font-size: 12px; }
-.summary-meta, #trip:not(:empty) { margin-top: 3px; }
-.winning-tariff { font-weight: 600; }
+.summary-title:not(.has-choice) .summary-mark { display: none; }
+.summary-price {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 9px 15px 9px 23px;
+  border-radius: 11px;
+  background: #404bc0;
+  color: #fff;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+}
+#winningPrice { font-size: clamp(21px, 2vw, 30px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bonus-suffix { padding: 2px 7px; border-radius: 6px; background: #eef0ff; color: #303caa; font-size: 12px; font-weight: 650; }
+.winning-tariff { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tariff-chip { padding: 3px 6px; border: 1px solid var(--accent-line); border-radius: 6px; font-size: 12px; }
+.tariff-chip:first-child { background: #e9edff; color: #28358a; font-weight: 700; }
+.tariff-chip:only-child { max-width: 100%; }
+.summary-meta { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.summary-meta:not(:has(> :not([hidden]))) { display: none; }
+@media (max-width: 450px) {
+  .summary { grid-template-columns: minmax(0, 1fr); }
+  .summary-price { clip-path: none; padding: 8px 10px; }
+}
 .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: start; }
 .results.single { grid-template-columns: minmax(0, 1fr); }
 .serviceboard { min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
@@ -254,12 +275,12 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 </section><div class="controls"><button class="chip active" data-provider="all">Все сервисы</button><button class="chip" data-provider="Anytime">Anytime</button><button class="chip" data-provider="Hello">Hello</button><button id="reset" class="btnsecondary" style="margin-left:auto">Сбросить</button></div>
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite">
- <span class="summary-mark" aria-hidden="true">🏆︎</span>
- <div>
-  <div class="summary-main"><h2 id="count">Подбираем варианты...</h2><div id="winningModel" class="winning-model" hidden></div></div>
-  <div class="summary-meta"><div id="grossPrice" class="gross-price" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div></div>
-  <div id="trip" class="muted"></div>
+ <div class="summary-content">
+  <div class="summary-title" id="summaryTitle"><span class="summary-mark" aria-hidden="true">🏆︎</span><h2 id="count">Подбираем варианты...</h2></div>
+  <div id="winningTariff" class="winning-tariff" hidden></div>
+  <div class="summary-meta"><div id="grossPrice" hidden></div><div id="paymentNote" hidden></div></div>
  </div>
+ <div class="summary-price" id="winningPriceBox" hidden><strong id="winningPrice"></strong><span class="bonus-suffix" id="winningBonus" hidden>с 10% бонусом</span></div>
 </div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261219" defer></script></body></html>
+<script src="./app.js?v=20261208-summary" defer></script></body></html>
