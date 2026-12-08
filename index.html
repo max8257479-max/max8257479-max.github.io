@@ -124,7 +124,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .summary {
   --summary-heading-size: clamp(17px, 1.55vw, 23px);
   --summary-secondary-size: 14px;
-  --tariff-scale: .7;
+  --tariff-scale: .875;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto;
   gap: 10px;
@@ -177,6 +177,9 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   border: 1px solid var(--line);
   border-radius: 6px;
   font-size: calc(var(--summary-secondary-size) * var(--tariff-scale));
+}
+.tariff-chip-mileage {
+  font-size: calc(var(--summary-secondary-size) * var(--tariff-scale) * 1.2);
 }
 .tariff-chip:first-child {
   background: #e9edff;
@@ -307,4 +310,4 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
  <div class="summary-price" id="winningPriceBox" hidden><strong id="winningPrice"></strong><span class="bonus-suffix" id="winningBonus" hidden>с 10% бонусом</span></div>
 </div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261221" defer></script></body></html>
+<script src="./app.js?v=20261222" defer></script></body></html>

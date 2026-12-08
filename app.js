@@ -3199,6 +3199,9 @@ function calcAll(){
   const badges=parts.map((part,index)=>{
    const badge=document.createElement('span');
    badge.className='tariff-chip';
+   if(index>0&&part.startsWith('оплатить ')&&part.endsWith(' км отдельно')){
+    badge.classList.add('tariff-chip-mileage');
+   }
    badge.textContent=index===0?'Тариф: '+part:' + '+part;
    return badge;
   });
