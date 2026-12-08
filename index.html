@@ -351,6 +351,15 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
  .dashboard-results .tariffrow .amount{text-align:left}
  .dashboard-results .planline{grid-template-columns:max-content max-content;justify-content:start;gap:12px}
 }
+
+/* Finish the requested 3.5x input reduction and keep Hello comparison pricing compact. */
+@media(min-width:1100px){
+ .dashboard-inputs .timepair>div{flex-basis:46px;width:46px}
+ .dashboard-inputs .timepair input[type=number]{width:46px}
+ .dashboard-inputs .trip-distance-field>input[type=number],
+ .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field)>input[type=number]{width:80px}
+ .dashboard-results .mixed-compare{justify-content:flex-start;gap:3px 12px}
+}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
