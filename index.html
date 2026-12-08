@@ -125,6 +125,8 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 
 .dashboard-results { display: grid; gap: 10px; }
 .summary {
+  --summary-heading-size: clamp(17px, 1.55vw, 23px);
+  --summary-secondary-size: 14px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto;
   gap: 10px;
@@ -145,8 +147,8 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .summary:has(.summary-identity:not(.has-choice)) .summary-identity { grid-column: 1 / -1; }
 .summary-details:not(:has(#winningTariff:not([hidden]), #grossPrice:not([hidden]), #paymentNote:not([hidden]))) { display: none; }
 .summary-title { display: flex; align-items: center; gap: 8px; }
-.summary-model { margin: 2px 0 0; color: var(--ink); font-size: 14px; font-weight: 650; }
-.summary-title h2 { margin: 0; color: #28358a; font-size: clamp(17px, 1.55vw, 23px); line-height: 1.2; }
+.summary-model { margin: 2px 0 0; color: var(--ink); font-size: var(--summary-secondary-size); font-weight: 650; }
+.summary-title h2 { margin: 0; color: #28358a; font-size: var(--summary-heading-size); line-height: 1.2; }
 .summary-mark {
   display: grid;
   place-items: center;
@@ -172,10 +174,22 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 #winningPrice { font-size: clamp(21px, 2vw, 30px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bonus-suffix { padding: 2px 7px; border-radius: 6px; background: #eef0ff; color: #303caa; font-size: 12px; font-weight: 650; }
 .winning-tariff { display: flex; flex-wrap: wrap; gap: 4px; }
-.tariff-chip { padding: 3px 6px; border: 1px solid var(--accent-line); border-radius: 6px; font-size: 12px; }
-.tariff-chip:first-child { background: #e9edff; color: #28358a; font-weight: 700; }
-.tariff-chip:only-child { max-width: 100%; }
+.tariff-chip {
+  max-width: 100%;
+  padding: 4px 7px;
+  border: 1px solid var(--accent-line);
+  border-radius: 6px;
+  font-size: var(--summary-secondary-size);
+}
+.tariff-chip:first-child {
+  background: #e9edff;
+  color: #28358a;
+  font-size: var(--summary-heading-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
 .summary-meta { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.summary-meta #grossPrice { font-size: var(--summary-secondary-size); font-weight: 650; }
 .summary-meta:not(:has(> :not([hidden]))) { display: none; }
 @media (max-width: 450px) {
   .summary { grid-template-columns: minmax(0, 1fr); }
