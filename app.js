@@ -3078,7 +3078,8 @@ async function calculateRouteFromYandexLink(force=false,editVersionAtLink=null){
    if(!changedDuringLoad.includes('lastDrive'))writeTimePair('lastDrive',totals.lastDriveMinutes);
    if(!changedDuringLoad.includes('lastKm'))$('lastKm').value=totals.lastKm.toFixed(1);
   }finally{applyingRouteValues=false;}
-  if(!tripTimeManual)syncTripTimeFromParts();
+  tripTimeManual=false;
+  syncTripTimeFromParts();
   Object.keys(routeFieldManual).forEach(key=>routeFieldManual[key]=changedDuringLoad.includes(key));
   routeImported=true;
   routePointCount=points.length;

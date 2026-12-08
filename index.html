@@ -100,6 +100,83 @@ body{background:linear-gradient(180deg,#eaf0f5 0,#f4f6f8 360px);font:15px/1.45 s
 @media(max-width:790px){.hello-segments{grid-template-columns:1fr}.hello-segment-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.hello-summary-row{grid-template-columns:1fr}}
 @media(max-width:460px){.trip-inputs{grid-template-columns:1fr}.hello-inputs{padding:13px}.hello-segment-fields,.hello-derived-grid{grid-template-columns:1fr}}
+
+
+/* Clean, compact dashboard treatment inspired by Snowball's restrained typography. */
+:root{color-scheme:light;--ink:#292d38;--muted:#7b8290;--navy:#292d38;--green:#5365dc;--cream:#f5f6f9;--line:#e7e9ef;--white:#fff;--blue:#f0f2ff}
+body{background:#f5f6f9;color:#292d38;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1200px;padding:30px 22px 52px}
+header{margin-bottom:22px}
+h1{font-size:clamp(25px,4vw,32px);font-weight:700;letter-spacing:-1.15px}
+.panel{background:#fff;border:1px solid #e7e9ef;border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(30,39,68,.025)}
+.field label,.timefield legend,.route-head label{font-size:12px;font-weight:600;color:#555d6d}
+.field input,.field select,.route-entry input,.waiting output,.hello-derived-grid output,.hello-inputs-grid output{border:1px solid #e3e6ed;border-radius:9px;background:#fff;color:#292d38;box-shadow:none}
+.field input:focus,.field select:focus,.route-entry input:focus{outline:3px solid rgba(83,101,220,.13);border-color:#8793eb}
+.field small,.route-field-status{font-size:11px;color:#8a909c}
+.route-panel{margin-bottom:20px;padding-bottom:17px;border-bottom:1px solid #eceef3}
+.route-head span,.route-attribution{font-size:11px;color:#858b98}
+.route-entry{gap:9px}
+.route-entry button{border:1px solid #5365dc;border-radius:9px;background:#5365dc;color:#fff;padding:0 16px;font-size:13px;font-weight:600}
+.route-entry button:hover:not(:disabled){background:#4658ce}
+.route-status{font-size:12px}
+.route-status.success,.route-field-status.imported{color:#5365dc}
+.route-status.warning,.route-field-status.manual{color:#9a752a}
+.route-details{border-color:#e8eaf0;border-radius:9px;background:#fbfbfd}
+.trip-distance-field,.trip-total-time-field{padding:9px 10px;border:1px solid #e7e9ef;border-radius:10px;background:#fafbfc;box-shadow:none}
+.trip-distance-field label,.trip-total-time-field label{color:#555d6d;font-size:12px;font-weight:600}
+.hello-inputs{margin-top:18px;padding:16px;border:1px solid #e8eaf0;border-radius:12px;background:#fafbfc}
+.hello-inputs-head h3{font-size:17px;font-weight:650;letter-spacing:-.25px;color:#303544}
+.hello-inputs-head p{color:#828896}
+.hello-segment-card{border:1px solid #e8eaf0;border-radius:10px;background:#fff}
+.hello-segment-card h4,.hello-subgroup h4{font-size:12px;font-weight:650;color:#555d6d}
+.hello-subgroup{border-color:#e8eaf0}
+.hello-derived-grid output,.hello-inputs-grid output,.waiting output{background:#fafbfc}
+.controls{gap:8px}
+button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e6573;padding:8px 12px;font-size:12px}
+.chip.active{border-color:#5365dc;background:#5365dc;color:#fff}
+.checkbox{font-size:12px;color:#626977}
+.checkbox input{accent-color:#5365dc}
+.btnsecondary{border:1px solid #e3e6ed;border-radius:8px;background:#fff;color:#505766;padding:8px 12px;font-size:12px;font-weight:600}
+.summary{margin:22px 0 13px}
+.summary h2{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.summary .winning-model{font-size:14px;font-weight:650}
+.summary .winning-tariff{border-color:#e6e8ef;border-radius:8px;background:#fff;font-weight:650}
+.results{gap:14px}
+.serviceboard{border:1px solid #e7e9ef;border-radius:13px;background:#fff;box-shadow:none}
+.servicehead{padding:14px 16px;border-bottom:1px solid #eceef2;background:#fff}
+.servicebrand{gap:10px}
+.servicelogo{height:32px;max-width:110px;border-radius:5px}
+.servicelogo.hello{height:38px;max-width:90px}
+.servicehead h3{font-size:19px;font-weight:650;letter-spacing:-.3px}
+.servicehead .servicecount{font-size:11px}
+.servicelist{padding:10px;gap:8px}
+.car,.car.best{border:1px solid #e9ebf0;border-radius:9px;background:#fff}
+.car.best{border-color:#aeb7f2;background:#fafaff}
+.carhead{padding:11px}
+.car .model{font-size:12px;font-weight:550;color:#7b8290}
+.recommended,.car.best .recommended{font-size:15px;font-weight:650;color:#303544}
+.car.best .recommended{color:#4e60cf}
+.amount,.car .amount{font-size:20px;font-weight:650;color:#292d38}
+.amount small{font-size:11px;color:#858b98;font-weight:500}
+.amount .bonuslabel{color:#5365dc}
+.pill{background:#f0f2ff;color:#5365dc;font-size:10px;font-weight:600}
+.pill.warn{background:#fff6e8;color:#916a21}
+.carbottom{border-color:#eceef2;padding:6px 11px}
+.detailbtn{color:#5365dc;font-size:11px;font-weight:600}
+.plans{border-color:#e8eaf0;border-radius:8px;background:#fafbfc}
+.planline{border-color:#eceef2;font-size:12px}
+.note,.bonushint{font-size:11px;color:#818795}
+.mixed-compare{border-color:#eceef2}
+.warnbox{border:1px solid #efe4ca;border-radius:10px;background:#fffaf0;color:#765f31}
+.info{color:#676e7c}
+.info details{border-color:#e7e9ef;border-radius:9px;box-shadow:none}
+.info summary{font-size:13px;font-weight:650}
+.info a{color:#5365dc}
+.badgetop{border-color:#e2e5ed;border-radius:7px;color:#6a7180;background:#fff;font-size:11px}
+.foot{color:#8a909c}
+:focus-visible{outline:3px solid rgba(83,101,220,.28);outline-offset:2px}
+@media(max-width:790px){.wrap{padding:20px 14px 36px}.panel{padding:16px}.servicehead{padding:13px 14px}}
+@media(max-width:460px){.wrap{padding-inline:10px}.panel{padding:13px}.route-entry{grid-template-columns:minmax(0,1fr)}.route-entry button{min-height:40px}.badgetop{white-space:normal;text-align:right}.trip-inputs,.hello-inputs-grid{grid-template-columns:1fr}.servicehead h3{font-size:18px}}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -153,4 +230,4 @@ body{background:linear-gradient(180deg,#eaf0f5 0,#f4f6f8 360px);font:15px/1.45 s
 </div>
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261206" defer></script></body></html>
+<script src="./app.js?v=20261208" defer></script></body></html>
