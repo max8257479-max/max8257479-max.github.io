@@ -51,7 +51,9 @@ def test_all_final_price_outputs_use_one_decimal_formatter():
     for expected in (
         "fmtFinalPrice(effectiveCost(v,o.cost))",
         "fmtFinalPrice(r.best.cost)",
-        "fmtFinalPrice(effective(a))",
+        "fmtFinalPrice(amount)",
+        "showPrice(effective(a),",
+        "showPrice(effective(r),",
         "fmtFinalPrice(a.best.cost)",
         "fmtFinalPrice(payWinner.best.cost)",
         "fmtFinalPrice(best.cost)",
