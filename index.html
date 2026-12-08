@@ -461,6 +461,13 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
  .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field)>input[type=number]{width:66px}
  .dashboard-inputs .hello-segment-fields>.field:not(.hello-time-field) .route-field-status{width:66px;max-width:66px}
 }
+
+/* Keep the enlarged Hello time and distance controls visibly separate. */
+@media(min-width:1100px){
+ .dashboard-inputs .hello-segments{gap:6px}
+ .dashboard-inputs .hello-segment-card{padding:4px}
+ .dashboard-inputs .hello-segment-fields{grid-template-columns:max-content 66px;gap:8px}
+}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -514,4 +521,4 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261218" defer></script></body></html>
+<script src="./app.js?v=20261219" defer></script></body></html>
