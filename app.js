@@ -2985,7 +2985,7 @@ function updateRouteFieldStatuses(){
   ];
   for(const [key,id,defaultText] of fields){
    const node=$(id),manual=routeFieldManual[key];
-   node.textContent=manual?'Изменено вручную':routeImported?'По маршруту':defaultText;
+   node.textContent=manual?'Изменено вручную':routeImported?'по ссылке':defaultText;
    node.classList.toggle('manual',manual);
    node.classList.toggle('imported',routeImported&&!manual);
   }
@@ -3170,35 +3170,77 @@ function calcAll(){
  const a=results.find(r=>r.v.provider==='Anytime'), h=results.find(r=>r.v.provider==='Hello');
  const winner=a&&h?(effective(a)<effective(h)?a:effective(h)<effective(a)?h:null):null;
  const overall=results[0];
- const count=$('count'), paymentNote=$('paymentNote'), gross=$('grossPrice'), tariff=$('winningTariff'), winningModel=$('winningModel');
- count.classList.remove('winner'); paymentNote.hidden=true; gross.hidden=true; tariff.hidden=true; winningModel.hidden=true;
- const tariffText=r=>{
+ const count=$('count'), title=$('summaryTitle'), paymentNote=$('paymentNote'), gross=$('grossPrice');
+ const tariff=$('winningTariff'), priceBox=$('winningPriceBox'), price=$('winningPrice'), bonusBadge=$('winningBonus');
+ title.classList.remove('has-choice');
+ paymentNote.hidden=true;
+ gross.hidden=true;
+ tariff.hidden=true;
+ priceBox.hidden=true;
+ bonusBadge.hidden=true;
+ price.removeAttribute('title');
+ const tariffParts=r=>{
   const o=r.best;
-  if(o.mixed)return `Тариф: ${o.label}${o.packageKm>0?` + ${o.packageKm.toLocaleString('ru-RU')} км по абонементу`: ''}${o.extra>0?` + перерасход ${timeText(o.extra)}`:''}`;
-  let label=compactLabel(o.label).replace(/^([\d]+) ч \+ /,'$1 ч и ').replace(/^1 сутки \+ /,'1 сутки и ');
+  if(o.mixed){
+   const parts=[o.label];
+   if(o.packageKm>0)parts.push(`${o.packageKm.toLocaleString('ru-RU')} км по абонементу`);
+   if(o.extra>0)parts.push(`перерасход ${timeText(o.extra)}`);
+   return parts;
+  }
+  const label=compactLabel(o.label);
   const additions=[];
   if(o.extraKm>0) additions.push(`докупить ${o.extraKm.toLocaleString('ru-RU')} км`);
   else if(d>0&&o.kmCharge>0&&((r.v.provider==='Anytime'&&(o.label==='Минутный'||Object.values(r.v.specials).some(s=>s.label===o.label)))||(r.v.provider==='Hello'&&o.label.startsWith('Абонемент')))) additions.push(`оплатить ${d.toLocaleString('ru-RU')} км отдельно`);
   if(o.cap&&t>o.cap) additions.push(`перерасход ${timeText(t-o.cap)}`);
-  return `Тариф: ${label}${additions.length?' + '+additions.join(' + '):''}`;
+  return [label,...additions];
+ };
+ const showTariff=parts=>{
+  const badges=parts.map((part,index)=>{
+   const badge=document.createElement('span');
+   badge.className='tariff-chip';
+   badge.textContent=index===0?'Тариф: '+part:' + '+part;
+   return badge;
+  });
+  tariff.replaceChildren(...badges);
+  tariff.hidden=false;
+ };
+ const showPrice=(amount,estimated)=>{
+  price.textContent=`${fmtFinalPrice(amount)} руб`;
+  if(estimated)price.title='Ориентировочная стоимость';
+  priceBox.hidden=false;
  };
  const showChoice=r=>{
-  const hasBonus=bonusAmount(r.v,r.best.cost)>0;
-  count.textContent=`${r.v.provider} — ${priceText(r.v,r.best)} руб`;
-  if(hasBonus){const suffix=document.createElement('span');suffix.className='bonus-suffix';suffix.textContent=' (с 10% бонусом)';count.append(suffix);gross.textContent=`Без бонуса: ${r.best.status==='подтверждено'?'':'≈ '}${fmtFinalPrice(r.best.cost)} руб`;gross.hidden=false;}
-  winningModel.textContent=r.v.model;winningModel.hidden=false;
-  tariff.textContent=tariffText(r);tariff.hidden=false;
+  count.textContent=`${r.v.provider} · ${r.v.model}`;
+  title.classList.add('has-choice');
+  showPrice(effective(r),r.best.status!=='подтверждено');
+  if(bonusAmount(r.v,r.best.cost)>0){
+   bonusBadge.hidden=false;
+   gross.textContent=`Без бонуса: ${fmtFinalPrice(r.best.cost)} руб`;
+   gross.hidden=false;
+  }
+  showTariff(tariffParts(r));
  };
  if(!valid){count.textContent='Проверь параметры поездки';}
  else if(a&&h){
-  if(winner){showChoice(winner);count.classList.add('winner');}
-  else{count.textContent=`Anytime и Hello — ${a.best.status!=='подтверждено'||h.best.status!=='подтверждено'?'≈ ':''}${fmtFinalPrice(effective(a))} руб`;winningModel.textContent=`Anytime: ${a.v.model} · Hello: ${h.v.model}`;winningModel.hidden=false;tariff.textContent=`Anytime: ${tariffText(a).slice(7)} · Hello: ${tariffText(h).slice(7)}`;tariff.hidden=false;if(bonusAmount(a.v,a.best.cost)>0){gross.textContent=`Anytime без бонусов: ${fmtFinalPrice(a.best.cost)} руб`;gross.hidden=false;}}
+  if(winner){showChoice(winner);}
+  else{
+   count.textContent=`Anytime: ${a.v.model} · Hello: ${h.v.model}`;
+   title.classList.add('has-choice');
+   showPrice(effective(a),a.best.status!=='подтверждено'||h.best.status!=='подтверждено');
+   showTariff([`Anytime: ${tariffParts(a).join(' + ')}`,`Hello: ${tariffParts(h).join(' + ')}`]);
+   if(bonusAmount(a.v,a.best.cost)>0){
+    gross.textContent=`Anytime без бонусов: ${fmtFinalPrice(a.best.cost)} руб`;
+    gross.hidden=false;
+   }
+  }
   const payWinner=a.best.cost<h.best.cost?a:h.best.cost<a.best.cost?h:null;
-  if(payWinner!==winner){paymentNote.textContent=payWinner?`Меньше к оплате: ${payWinner.v.provider} — ${payWinner.best.status==='подтверждено'?'':'≈ '}${fmtFinalPrice(payWinner.best.cost)} руб.`:'Фактическая сумма к оплате одинакова.';paymentNote.hidden=false;}
+  if(payWinner!==winner){
+   paymentNote.textContent=payWinner?`Меньше к оплате: ${payWinner.v.provider}, ${fmtFinalPrice(payWinner.best.cost)} руб`:'Фактическая сумма к оплате одинакова.';
+   paymentNote.hidden=false;
+  }
  }else if(overall){showChoice(overall);paymentNote.textContent='Для второго сервиса нет расчёта при этих условиях.';paymentNote.hidden=false;}
  else{count.textContent='Нет подходящих расчётов';}
  $('warning').style.display=warn.length?'':'none';$('warning').textContent=warn.join(' ');
- $('trip').textContent=valid?`${d.toLocaleString('ru-RU')} км · ${timeText(t)} вся поездка · ${timeText(drive)} за рулём · ${timeText(places)} на местах`:'';
  const holder=$('results');const expandedPlans=new Set([...holder.querySelectorAll('.car.open .plans')].map(el=>el.id));const expandedServices=new Set([...holder.querySelectorAll('.showmodels[aria-expanded="true"]')].map(el=>el.closest('.serviceboard').classList.contains('hello')?'Hello':'Anytime'));holder.replaceChildren();holder.classList.toggle('single',provider!=='all');
  for(const service of ['Anytime','Hello'].filter(x=>provider==='all'||x===provider)){
   const group=results.filter(r=>r.v.provider===service);
