@@ -4,7 +4,7 @@
 <style>
 :root {
   color-scheme: light;
-  --background: #eaf0f9;
+  --background: #f5f6f9;
   --surface: #fff;
   --soft: #f7f8fb;
   --ink: #202639;
@@ -126,15 +126,26 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .dashboard-results { display: grid; gap: 10px; }
 .summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto;
+  gap: 10px;
   padding: 5px;
+  align-items: stretch;
   border: 1px solid var(--accent-line);
   border-radius: 12px;
   background: #f5f6ff;
 }
-.summary-content { min-width: 0; padding: 5px 7px; }
+.summary-identity, .summary-details {
+  align-self: center;
+  min-width: 0;
+  padding: 6px 7px;
+}
+.summary-identity { grid-column: 1; }
+.summary-details { grid-column: 2; }
+.summary-price { grid-column: 3; }
+.summary:has(.summary-identity:not(.has-choice)) .summary-identity { grid-column: 1 / -1; }
+.summary-details:not(:has(#winningTariff:not([hidden]), #grossPrice:not([hidden]), #paymentNote:not([hidden]))) { display: none; }
 .summary-title { display: flex; align-items: center; gap: 8px; }
+.summary-model { margin: 2px 0 0; color: var(--ink); font-size: 14px; font-weight: 650; }
 .summary-title h2 { margin: 0; color: #28358a; font-size: clamp(17px, 1.55vw, 23px); line-height: 1.2; }
 .summary-mark {
   display: grid;
@@ -146,7 +157,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   color: #fff;
   font-size: 17px;
 }
-.summary-title:not(.has-choice) .summary-mark { display: none; }
+.summary-identity:not(.has-choice) .summary-mark { display: none; }
 .summary-price {
   display: grid;
   align-content: center;
@@ -160,7 +171,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 }
 #winningPrice { font-size: clamp(21px, 2vw, 30px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bonus-suffix { padding: 2px 7px; border-radius: 6px; background: #eef0ff; color: #303caa; font-size: 12px; font-weight: 650; }
-.winning-tariff { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.winning-tariff { display: flex; flex-wrap: wrap; gap: 4px; }
 .tariff-chip { padding: 3px 6px; border: 1px solid var(--accent-line); border-radius: 6px; font-size: 12px; }
 .tariff-chip:first-child { background: #e9edff; color: #28358a; font-weight: 700; }
 .tariff-chip:only-child { max-width: 100%; }
@@ -168,6 +179,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .summary-meta:not(:has(> :not([hidden]))) { display: none; }
 @media (max-width: 450px) {
   .summary { grid-template-columns: minmax(0, 1fr); }
+  .summary-details, .summary-price { grid-column: 1; }
   .summary-price { clip-path: none; padding: 8px 10px; }
 }
 .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: start; }
@@ -181,9 +193,6 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .servicelist { display: grid; gap: 7px; padding: 7px; }
 .serviceempty { padding: 8px; color: var(--muted); }
 .car { min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; }
-.car.best { background: var(--accent-soft); border-color: var(--accent-line); box-shadow: inset 3px 0 var(--accent); }
-.car.best .recommended, .car.best .amount { color: #343fa8; }
-.serviceboard.hello .car:first-child:not(.best) { background: #f0f3f9; }
 .carhead { display: grid; gap: 2px; }
 .model { font-size: 13px; color: var(--muted); }
 .tariffrow, .mixed-compare, .planline {
@@ -275,12 +284,17 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 </section><div class="controls"><button class="chip active" data-provider="all">Все сервисы</button><button class="chip" data-provider="Anytime">Anytime</button><button class="chip" data-provider="Hello">Hello</button><button id="reset" class="btnsecondary" style="margin-left:auto">Сбросить</button></div>
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite">
- <div class="summary-content">
-  <div class="summary-title" id="summaryTitle"><span class="summary-mark" aria-hidden="true">🏆︎</span><h2 id="count">Подбираем варианты...</h2></div>
+ <div class="summary-identity" id="summaryTitle">
+  <div class="summary-title">
+   <span class="summary-mark" aria-hidden="true">🏆︎</span>
+   <div><h2 id="count">Подбираем варианты...</h2><p class="summary-model" id="winningModel" hidden></p></div>
+  </div>
+ </div>
+ <div class="summary-details">
   <div id="winningTariff" class="winning-tariff" hidden></div>
   <div class="summary-meta"><div id="grossPrice" hidden></div><div id="paymentNote" hidden></div></div>
  </div>
  <div class="summary-price" id="winningPriceBox" hidden><strong id="winningPrice"></strong><span class="bonus-suffix" id="winningBonus" hidden>с 10% бонусом</span></div>
 </div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261220" defer></script></body></html>
+<script src="./app.js?v=20261221" defer></script></body></html>

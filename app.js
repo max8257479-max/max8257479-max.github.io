@@ -3171,8 +3171,9 @@ function calcAll(){
  const winner=a&&h?(effective(a)<effective(h)?a:effective(h)<effective(a)?h:null):null;
  const overall=results[0];
  const count=$('count'), title=$('summaryTitle'), paymentNote=$('paymentNote'), gross=$('grossPrice');
- const tariff=$('winningTariff'), priceBox=$('winningPriceBox'), price=$('winningPrice'), bonusBadge=$('winningBonus');
+ const model=$('winningModel'), tariff=$('winningTariff'), priceBox=$('winningPriceBox'), price=$('winningPrice'), bonusBadge=$('winningBonus');
  title.classList.remove('has-choice');
+ model.hidden=true;
  paymentNote.hidden=true;
  gross.hidden=true;
  tariff.hidden=true;
@@ -3210,7 +3211,9 @@ function calcAll(){
   priceBox.hidden=false;
  };
  const showChoice=r=>{
-  count.textContent=`${r.v.provider} · ${r.v.model}`;
+  count.textContent=r.v.provider;
+  model.textContent=r.v.model;
+  model.hidden=false;
   title.classList.add('has-choice');
   showPrice(effective(r),r.best.status!=='подтверждено');
   if(bonusAmount(r.v,r.best.cost)>0){
@@ -3224,7 +3227,9 @@ function calcAll(){
  else if(a&&h){
   if(winner){showChoice(winner);}
   else{
-   count.textContent=`Anytime: ${a.v.model} · Hello: ${h.v.model}`;
+   count.textContent='Anytime и Hello';
+   model.textContent=`Anytime: ${a.v.model} · Hello: ${h.v.model}`;
+   model.hidden=false;
    title.classList.add('has-choice');
    showPrice(effective(a),a.best.status!=='подтверждено'||h.best.status!=='подтверждено');
    showTariff([`Anytime: ${tariffParts(a).join(' + ')}`,`Hello: ${tariffParts(h).join(' + ')}`]);
@@ -3253,7 +3258,7 @@ function calcAll(){
   if(!group.length&&!VEHICLES.some(v=>v.provider===service&&v.infoOnly)){const msg=document.createElement('div');msg.className='serviceempty';msg.textContent=valid?'Нет расчётов для этих условий.':'Укажи корректное время.';list.append(msg);}
   const extraCards=[];
   group.forEach((r,i)=>{
-   const container=document.createElement('article');container.className='car'+(r===winner?' best':'');
+   const container=document.createElement('article');container.className='car';
    if(i>=3){container.hidden=!expandedServices.has(service);extraCards.push(container);}
    const best=r.best,pr=r.v;
    const header=document.createElement('div');header.className='carhead';
