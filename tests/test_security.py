@@ -51,7 +51,9 @@ def test_all_final_price_outputs_use_one_decimal_formatter():
     for expected in (
         "fmtFinalPrice(effectiveCost(v,o.cost))",
         "fmtFinalPrice(r.best.cost)",
-        "fmtFinalPrice(effective(a))",
+        "fmtFinalPrice(amount)",
+        "showPrice(effective(a),",
+        "showPrice(effective(r),",
         "fmtFinalPrice(a.best.cost)",
         "fmtFinalPrice(payWinner.best.cost)",
         "fmtFinalPrice(best.cost)",
@@ -162,7 +164,7 @@ def test_route_import_updates_first_and_last_legs_and_keeps_manual_edits_indepen
     assert "Абонемент (середина пути)" in html
     assert "Суммарно по 1-му и последнему участкам" in html
     assert "с бонусом 10%" not in app
-    assert " (с 10% бонусом)" in app
+    assert 'id="winningBonus" hidden>с 10% бонусом</span>' in html
     assert '<label>Время</label><output id="outerDriveTotal"' in html
     assert '<label>Км</label><output id="outerKmTotal"' in html
     assert "Суммарное время 1-го и последнего участков" not in html
