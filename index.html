@@ -177,6 +177,11 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 :focus-visible{outline:3px solid rgba(83,101,220,.28);outline-offset:2px}
 @media(max-width:790px){.wrap{padding:20px 14px 36px}.panel{padding:16px}.servicehead{padding:13px 14px}}
 @media(max-width:460px){.wrap{padding-inline:10px}.panel{padding:13px}.route-entry{grid-template-columns:minmax(0,1fr)}.route-entry button{min-height:40px}.badgetop{white-space:normal;text-align:right}.trip-inputs,.hello-inputs-grid{grid-template-columns:1fr}.servicehead h3{font-size:18px}}
+
+/* Keep the winning summary in the same quiet palette as the rest of the dashboard. */
+.summary:has(.winner){background:#fff;border-color:#e7e9ef;box-shadow:none}
+.summary h2.winner,.summary:has(.winner) .saving{color:#5365dc}
+.summary:has(.winner) .winning-tariff{border-color:#e5e8f2;color:#5365dc;background:#fafaff}
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="panel"><section class="route-panel" aria-label="Маршрут">
  <div class="route-head"><label for="routeUrl">Маршрут</label><span>Ссылка на Яндекс Карты</span></div>
@@ -230,4 +235,4 @@ button.chip{border:1px solid #e5e7ed;border-radius:8px;background:#fff;color:#5e
 </div>
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite"><h2 id="count">Подбираем варианты...</h2><div id="grossPrice" class="gross-price" hidden></div><div id="winningModel" class="winning-model" hidden></div><div id="winningTariff" class="winning-tariff" hidden></div><div id="paymentNote" class="payment-note" hidden></div><div id="trip" class="muted"></div></div><div id="results" class="results"></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261208" defer></script></body></html>
+<script src="./app.js?v=20261209" defer></script></body></html>
