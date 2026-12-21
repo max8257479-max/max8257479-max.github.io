@@ -138,7 +138,10 @@ def test_route_import_updates_first_and_last_legs_and_keeps_manual_edits_indepen
     assert "Маршрут загружен" in app
     assert "Сравниваю три бесплатных маршрутизатора" in app
     assert "Изменено вручную" in app
-    assert 'id="routeCalculate" type="button">Обновить по ссылке</button>' in html
+    assert 'id="routeCalculate" type="button">Обновить</button>' in html
+    assert 'id="reset" type="button" class="btnsecondary">Сброс</button>' in html
+    assert html.index('id="routeCalculate"') < html.index('id="reset"') < html.index('id="routeStatus"')
+    assert "Обновить по ссылке" not in app
     assert 'id="routeDetails"' in html
     assert 'id="driveTimeHours"' in html and "Время за рулём" in html
     assert 'id="km"' in html and '<label for="km">Км всей поездки</label>' in html

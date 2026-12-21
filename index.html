@@ -45,6 +45,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .route-panel { padding-bottom: 11px; border-bottom: 1px solid var(--line); }
 .route-attribution { margin-top: 7px; font-size: 12px; color: var(--muted); }
 .route-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.route-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .route-entry input, .field input, .field output {
   width: 100%;
   min-width: 0;
@@ -67,8 +68,8 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   background: var(--surface);
   font-weight: 600;
 }
-.route-entry button, .chip.active { color: #fff; background: var(--accent); border-color: var(--accent); }
-.route-entry button:hover:not(:disabled), .chip.active:hover { background: #3742b4; }
+.route-entry button:not(.btnsecondary), .chip.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+.route-entry button:not(.btnsecondary):hover:not(:disabled), .chip.active:hover { background: #3742b4; }
 .chip:not(.active):hover, .btnsecondary:hover, .showmodels:hover { background: var(--soft); }
 
 /* The route import still computes the comparison. Only its diagnostics are hidden. */
@@ -142,7 +143,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 .summary-identity { grid-column: 1; }
 .summary-details { grid-column: 2; padding: 4px 5px; }
 .summary-price { grid-column: 3; }
-.summary:has(.summary-identity:not(.has-choice)) .summary-identity { grid-column: 1 / -1; }
+.summary:has(#winningPriceBox[hidden]) .summary-identity { grid-column: 1 / -1; }
 .summary-details:not(:has(#winningTariff:not([hidden]), #grossPrice:not([hidden]), #paymentNote:not([hidden]))) { display: none; }
 .summary-title { display: flex; align-items: center; gap: 8px; }
 .summary-model { margin: 2px 0 0; color: var(--ink); font-size: var(--summary-secondary-size); font-weight: 650; }
@@ -244,11 +245,10 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
 }
 @media (max-width: 450px) {
   .route-entry, .hello-segments, .hello-summary-row { grid-template-columns: minmax(0, 1fr); }
-  .route-entry button { justify-self: start; }
 }
 </style></head><body><div class="wrap"><header><div><h1>Anytime <span style="color:#93a2b5">vs</span> Hello</h1></div><div class="badgetop" id="dataStatus" title="Hello: официальный сайт. Anytime: публичная проверка и ручное подтверждение полной тарифной матрицы.">Данные: 25.11.2026 · резервная база</div></header>
 <div class="dashboard-grid"><section class="dashboard-inputs" aria-label="Параметры поездки"><div class="panel"><section class="route-panel" aria-label="Маршрут">
- <div class="route-entry"><input id="routeUrl" type="url" inputmode="url" aria-label="Ссылка на Яндекс Карты" placeholder="Ссылка на Яндекс Карты" autocomplete="off"><button id="routeCalculate" type="button">Обновить по ссылке</button></div>
+ <div class="route-entry"><input id="routeUrl" type="url" inputmode="url" aria-label="Ссылка на Яндекс Карты" placeholder="Ссылка на Яндекс Карты" autocomplete="off"><div class="route-actions"><button id="routeCalculate" type="button">Обновить</button><button id="reset" type="button" class="btnsecondary">Сброс</button></div></div>
  <div id="routeStatus" class="route-status" aria-live="polite"></div>
  <details id="routeDetails" class="route-details" hidden><summary id="routeDetailsSummary">Проверить участки маршрута</summary><div id="routeLegList" class="route-leg-list"></div></details>
  <div class="route-attribution">Медиана результатов <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>, <a href="https://valhalla.github.io/valhalla/" target="_blank" rel="noopener">Valhalla</a>, <a href="https://brouter.de/" target="_blank" rel="noopener">BRouter</a> · Данные <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap (ODbL)</a></div>
@@ -294,7 +294,7 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
   </section>
  </div>
  <div id="helloPackageError" class="hello-km-error" aria-live="polite" hidden></div>
-</section><div class="controls"><button class="chip active" data-provider="all">Все сервисы</button><button class="chip" data-provider="Anytime">Anytime</button><button class="chip" data-provider="Hello">Hello</button><button id="reset" class="btnsecondary" style="margin-left:auto">Сбросить</button></div>
+</section><div class="controls"><button class="chip active" data-provider="all">Все сервисы</button><button class="chip" data-provider="Anytime">Anytime</button><button class="chip" data-provider="Hello">Hello</button></div>
 </div></section><section class="dashboard-results" aria-label="Сравнение тарифов">
 <div id="warning" class="warnbox" style="display:none"></div><div class="summary" aria-live="polite">
  <div class="summary-identity" id="summaryTitle">
@@ -310,4 +310,4 @@ h1 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spa
  <div class="summary-price" id="winningPriceBox" hidden><strong id="winningPrice"></strong><span class="bonus-suffix" id="winningBonus" hidden>с 10% бонусом</span></div>
 </div><div id="results" class="results"></div></section></div>
 <div class="foot">Автообновление доступно при открытии калькулятора через опубликованную веб-ссылку. Локальный HTML использует встроенную резервную базу. Калькулятор не бронирует автомобиль.</div></div>
-<script src="./app.js?v=20261222" defer></script></body></html>
+<script src="./app.js?v=2026122202" defer></script></body></html>

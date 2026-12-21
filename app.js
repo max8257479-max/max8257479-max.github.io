@@ -2818,6 +2818,7 @@ function helloOptions(v,t,distance,drive,stop,outerDrive,packageTime,packageKm,i
 const timeText=m=>[Math.floor(m/60)?`${Math.floor(m/60)} ч`:'',m%60?`${m%60} мин`:''].filter(Boolean).join(' ')||'0 ч';
 
 const ROUTE_STATUS_DEFAULT='';
+const ROUTE_BUTTON_LABEL=$('routeCalculate').textContent;
 let routeRequestId=0,routeInFlightUrl='',lastAppliedRouteLink='',lastRouteRequestAt=0;
 let routeInputTimer=null,routeImported=false,applyingRouteValues=false,routePointCount=0,routeLegCount=0,routePendingEditVersion=null,routeSourceLabel='',routeSpreadCount=0,routeProviderWarning='';
 const routeFieldManual={km:false,totalDrive:false,firstDrive:false,firstKm:false,lastDrive:false,lastKm:false};
@@ -3098,7 +3099,7 @@ async function calculateRouteFromYandexLink(force=false,editVersionAtLink=null){
   status.textContent='Не удалось получить данные маршрута: '+(error&&error.message?error.message:'неизвестная ошибка')+'. Ранее введённые значения сохранены.';
   status.className='route-status error';
  }finally{
-  if(requestId===routeRequestId){routeInFlightUrl='';button.disabled=false;button.textContent='Обновить по ссылке';updateRouteFieldStatuses();}
+  if(requestId===routeRequestId){routeInFlightUrl='';button.disabled=false;button.textContent=ROUTE_BUTTON_LABEL;updateRouteFieldStatuses();}
  }
 }
 // Existing bonus percentage and rounding retained; only comparison/presentation is new.
@@ -3125,6 +3126,7 @@ function getTrip(){
 function calcAll(){
   const {d,t,drive,places,park,firstDrive,lastDrive,firstKm,lastKm,outerDrive,outerKm,packageTime,packageKm}=getTrip();
   const warn=[];
+  const emptyTrip=t===0&&drive===0&&places===0&&d===0&&outerDrive===0&&outerKm===0;
   const valid=t>0&&drive<=t&&t>=drive+places;
   const outerTimeValid=outerDrive<=drive;
   const outerKmValid=outerKm<=d;
@@ -3152,7 +3154,7 @@ function calcAll(){
   packageError.hidden=packageErrors.length===0;
   packageError.textContent=packageErrors.join(' ');
   if(t<drive+places)warn.push('Время всей поездки не может быть меньше суммы времени за рулём и времени на места.');
-  if(t<=0)warn.push('Укажи продолжительность поездки больше нуля.');
+  if(!emptyTrip&&t<=0)warn.push('Укажи продолжительность поездки больше нуля.');
   if(t>2880&&provider!=='Hello')warn.push('Anytime: нет полного набора тарифов для аренды более 48 часов, поэтому этот сервис не участвует в сравнении.');
   if(d>0&&drive===0&&valid)warn.push('Указан пробег, но время за рулём равно нулю. Проверь параметры.');
   if(!outerTimeValid||!outerKmValid)warn.push('Комбинированные тарифы Hello исключены: проверь время и километраж первого и последнего участков.');
@@ -3226,7 +3228,11 @@ function calcAll(){
   }
   showTariff(tariffParts(r));
  };
- if(!valid){count.textContent='Проверь параметры поездки';}
+ if(emptyTrip){
+  count.textContent='Стоимость поездки';
+  showPrice(0,false);
+ }
+ else if(!valid){count.textContent='Проверь параметры поездки';}
  else if(a&&h){
   if(winner){showChoice(winner);}
   else{
@@ -3250,6 +3256,7 @@ function calcAll(){
  else{count.textContent='Нет подходящих расчётов';}
  $('warning').style.display=warn.length?'':'none';$('warning').textContent=warn.join(' ');
  const holder=$('results');const expandedPlans=new Set([...holder.querySelectorAll('.car.open .plans')].map(el=>el.id));const expandedServices=new Set([...holder.querySelectorAll('.showmodels[aria-expanded="true"]')].map(el=>el.closest('.serviceboard').classList.contains('hello')?'Hello':'Anytime'));holder.replaceChildren();holder.classList.toggle('single',provider!=='all');
+ if(emptyTrip)return;
  for(const service of ['Anytime','Hello'].filter(x=>provider==='all'||x===provider)){
   const group=results.filter(r=>r.v.provider===service);
   const board=document.createElement('section');board.className='serviceboard'+(service==='Hello'?' hello':'');
@@ -3348,21 +3355,21 @@ $('routeUrl').addEventListener('input',()=>{
  routeInputTimer=null;
  if(!value){
   routeRequestId++;routeInFlightUrl='';routeImported=false;routePointCount=0;routeLegCount=0;lastAppliedRouteLink='';routePendingEditVersion=null;routeSourceLabel='';routeSpreadCount=0;routeProviderWarning='';
-  button.disabled=false;button.textContent='Обновить по ссылке';
+  button.disabled=false;button.textContent=ROUTE_BUTTON_LABEL;
   status.textContent=ROUTE_STATUS_DEFAULT;status.className='route-status';
   $('routeDetails').hidden=true;$('routeLegList').replaceChildren();
   updateRouteFieldStatuses();
   return;
  }
  if(value===lastAppliedRouteLink){
-  if(routeInFlightUrl){routeRequestId++;routeInFlightUrl='';button.disabled=false;button.textContent='Обновить по ссылке';}
+  if(routeInFlightUrl){routeRequestId++;routeInFlightUrl='';button.disabled=false;button.textContent=ROUTE_BUTTON_LABEL;}
   routePendingEditVersion=null;
   updateRouteFieldStatuses();
   return;
  }
  routeRequestId++;routeInFlightUrl='';
  if(!routePendingEditVersion)routePendingEditVersion={...routeFieldEditVersion};
- button.disabled=false;button.textContent='Обновить по ссылке';
+ button.disabled=false;button.textContent=ROUTE_BUTTON_LABEL;
  status.textContent='Ссылка изменена. Подготавливаю новый маршрут…';status.className='route-status';
  $('routeDetails').hidden=true;$('routeLegList').replaceChildren();
  routeInputTimer=setTimeout(()=>{
@@ -3374,16 +3381,14 @@ $('routeUrl').addEventListener('input',()=>{
 });
 for(const chip of document.querySelectorAll('[data-provider]'))chip.addEventListener('click',()=>{provider=chip.dataset.provider;document.querySelectorAll('[data-provider]').forEach(c=>c.classList.toggle('active',c===chip));calcAll();});
 $('reset').addEventListener('click',()=>{
- $('results').replaceChildren();
- for(const [id,v] of [['km','30'],['driveTimeHours','1'],['driveTimeMinutes','30'],['placesHours','0'],['placesMinutes','30'],['tripHours','2'],['tripMinutes','0'],['firstDriveHours','0'],['firstDriveMinutes','45'],['firstKm','15'],['lastDriveHours','0'],['lastDriveMinutes','45'],['lastKm','15']])$(id).value=v;
- tripTimeManual=false;syncTripTimeFromParts();
+ for(const input of document.querySelectorAll('.dashboard-inputs input[type="number"]'))input.value='0';
  $('routeUrl').value='';
  if(routeInputTimer)clearTimeout(routeInputTimer);
  routeInputTimer=null;routeRequestId++;routeInFlightUrl='';lastAppliedRouteLink='';routeImported=false;routePointCount=0;routeLegCount=0;routePendingEditVersion=null;routeSourceLabel='';routeSpreadCount=0;routeProviderWarning='';applyingRouteValues=false;tripTimeManual=false;
  Object.keys(routeFieldManual).forEach(key=>routeFieldManual[key]=false);
  $('routeStatus').textContent=ROUTE_STATUS_DEFAULT;$('routeStatus').className='route-status';
  $('routeDetails').hidden=true;$('routeLegList').replaceChildren();
- $('routeCalculate').disabled=false;$('routeCalculate').textContent='Обновить по ссылке';
+ $('routeCalculate').disabled=false;$('routeCalculate').textContent=ROUTE_BUTTON_LABEL;
  updateRouteFieldStatuses();
  provider='all';document.querySelectorAll('[data-provider]').forEach(c=>c.classList.toggle('active',c.dataset.provider==='all'));
  calcAll();
